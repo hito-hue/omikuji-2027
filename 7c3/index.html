@@ -9,7 +9,7 @@
 </head><body><p id="m">ひらいています…</p><noscript><p>JavaScriptをオンにして、もう一度開いてください。</p></noscript>
 <script>
 (function () {
-  var E = {"s": "jChxW3dKFSeFyzTN/AIAYw==", "n": 300000, "iv": "bmiE+zC50rq4TvUu", "ct": "+TUVUY+NVvxYwodz2EHTK854ORKf7S3VJ3xRDcTibDgQAjIucZzIrZNkRH6cOLmpxzaiGABzoFylxlEbwgUIny8k/1Pub1W0bA=="}, m = document.getElementById('m');
+  var E = {"s": "mwj/i0q/BrIhtDqpBdPP9g==", "n": 300000, "iv": "0eUTj7AP5I5GoH9g", "ct": "CmqoOGGjhskcohK9Z9ydf9gArYNi6KVSw+N2H5u3V1Mi4ITI5LYc9gpSyurPivjGHNVOmUMjGDdxWUBKdC4S+JfMz3VsSqOg4w=="}, m = document.getElementById('m');
   function ng() { m.innerHTML = 'ページを開けませんでした。<br>リンクが途中で切れていないか、<br>LINEの文からもう一度開いてみてください。'; }
   function b(s) { var t = atob(s), a = new Uint8Array(t.length); for (var i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); return a; }
   function go() {
@@ -18,7 +18,7 @@
     crypto.subtle.importKey('raw', new TextEncoder().encode(c), 'PBKDF2', false, ['deriveKey']).then(function (k) {
       return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b(E.s), iterations: E.n, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
     }).then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(E.iv) }, k, b(E.ct)); })
-      .then(function (d) { location.replace('../' + new TextDecoder().decode(d)); }).catch(ng);
+      .then(function (d) { location.replace('../' + new TextDecoder().decode(d).replace('/#', '/?t=' + Date.now() + '#')); /* t＝スマホに残った古いページを出さない */ }).catch(ng);
   }
   window.addEventListener('hashchange', go); go();
 })();
